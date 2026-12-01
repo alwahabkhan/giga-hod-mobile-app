@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { Building2, Check, Eye, EyeOff, HelpCircle, Lock, Mail, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
+import logo from "@/assets/logo-gold.png";
+import mall from "@/assets/photo-mall-bridge.jpg";
+import skyline from "@/assets/photo-towers.jpg";
 import { DEPARTMENT_LIST, DEPARTMENTS } from "@/data/departments";
 import { useHod } from "@/context/HodContext";
 import { Button } from "@/components/ui/button";
@@ -24,7 +27,7 @@ export function SplashAndLogin() {
   const [supportOpen, setSupportOpen] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setShowSplash(false), 1100);
+    const timer = window.setTimeout(() => setShowSplash(false), 3200);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -51,21 +54,29 @@ export function SplashAndLogin() {
         onClick={() => setShowSplash(false)}
         className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-black text-white"
       >
-        <div className="absolute inset-0 bg-navy-gradient" />
-        <div className="pointer-events-none absolute left-1/2 top-[38%] h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/30 blur-3xl" />
-        <div className="relative flex flex-col items-center px-8 text-center">
-          <div className="grid h-16 w-16 place-items-center rounded-2xl bg-white/10 ring-1 ring-gold/50">
-            <Building2 className="h-8 w-8 text-gold" />
+        <img src={skyline} alt="" className="animate-giga-ken absolute inset-0 h-full w-full object-cover" />
+        <img src={mall} alt="" className="animate-giga-cross absolute inset-0 h-full w-full object-cover opacity-0" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/50 to-black" />
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="animate-giga-sheen absolute inset-y-0 left-0 w-[46%]">
+            <div className="h-full w-full -skew-x-12 bg-gradient-to-r from-transparent via-gold/35 to-transparent blur-md" />
           </div>
-          <p className="mt-6 font-display text-[13px] font-semibold tracking-[0.22em] text-gold uppercase">Giga Group</p>
-          <h1 className="mt-2 font-display text-[32px] font-semibold leading-none text-white">HOD Portal</h1>
-          <div className="mt-5 h-px w-14 bg-gold" />
-          <p className="mt-4 max-w-[240px] text-[13px] leading-relaxed text-white/75">
-            Lead. Manage. Deliver. Department supervision in one place.
+        </div>
+        <div className="absolute inset-x-10 top-0 h-px origin-center animate-giga-line bg-gradient-to-r from-transparent via-gold/80 to-transparent" style={{ animationDelay: "0.35s" }} />
+
+        <div className="relative flex flex-col items-center px-8">
+          <div className="pointer-events-none absolute left-1/2 top-[28%] -translate-x-1/2 -translate-y-1/2">
+            <div className="animate-giga-bloom h-28 w-28 rounded-full bg-gold/40 blur-3xl" />
+          </div>
+          <img src={logo} alt="Giga Group" className="animate-giga-logo relative z-10 h-[148px] w-[248px] object-cover object-center mix-blend-screen" />
+          <div className="animate-giga-line mt-8 h-px w-14 origin-center bg-gold" style={{ animationDelay: "1.05s" }} />
+          <p className="animate-giga-rise mt-4 max-w-[250px] text-center text-[12.5px] leading-relaxed tracking-[0.045em] text-white/75" style={{ animationDelay: "1.2s" }}>
+            Delivering Excellence Since 1956
           </p>
         </div>
+
         <div className="absolute bottom-[72px] h-px w-28 overflow-hidden bg-white/15">
-          <div className="h-full w-2/3 bg-gold" />
+          <div className="animate-giga-load h-full w-full origin-left bg-gold" />
         </div>
       </button>
     );
