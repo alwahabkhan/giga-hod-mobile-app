@@ -9,10 +9,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
-import type { PriorityLevel, TaskFilterTab, TaskStatus } from "@/types/hod";
+import type { DepartmentId, PriorityLevel, TaskFilterTab, TaskStatus } from "@/types/hod";
 
 const TASK_TABS: TaskFilterTab[] = ["All", "Pending", "In Progress", "Completed", "Overdue"];
-const CATEGORIES = ["Reconciliation", "Audit & Waiver", "Compliance", "Reporting", "Supervision", "Documentation"];
+const DEFAULT_CATEGORIES = ["Reconciliation", "Audit & Waiver", "Compliance", "Reporting", "Supervision", "Documentation"];
+const CATEGORIES_BY_DEPARTMENT: Partial<Record<DepartmentId, string[]>> = {
+  legal: ["Contract Finalization", "Client Information Update", "Payment Contract Review"],
+};
 const PRIORITIES: PriorityLevel[] = ["Low", "Normal", "High", "Urgent"];
 
 export function CreateTaskSheet({
@@ -25,9 +28,10 @@ export function CreateTaskSheet({
   defaultEmployeeId?: string;
 }) {
   const { department, employees, queries, createTask } = useHod();
+  const categories = CATEGORIES_BY_DEPARTMENT[department.id] ?? DEFAULT_CATEGORIES;
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [category, setCategory] = useState(CATEGORIES[0] ?? "Reconciliation");
+  const [category, setCategory] = useState(categories[0] ?? "Reconciliation");
   const [assignee, setAssignee] = useState(defaultEmployeeId ?? employees[0]?.id ?? "");
   const [priority, setPriority] = useState<PriorityLevel>("Normal");
   const [startDate, setStartDate] = useState("2026-11-25");
@@ -40,9 +44,10 @@ export function CreateTaskSheet({
   useEffect(() => {
     if (open) {
       setAssignee(defaultEmployeeId || employees[0]?.id || "");
+      setCategory(categories[0] ?? "Reconciliation");
       setError("");
     }
-  }, [open, defaultEmployeeId, employees]);
+  }, [open, defaultEmployeeId, employees, categories]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -123,7 +128,7 @@ export function CreateTaskSheet({
                 onChange={(e) => setCategory(e.target.value)}
                 className="h-10 w-full rounded-xl border border-input bg-card px-2.5 text-xs font-medium"
               >
-                {CATEGORIES.map((c) => (
+                {categories.map((c) => (
                   <option key={c} value={c}>
                     {c}
                   </option>

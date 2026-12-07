@@ -91,6 +91,38 @@ export const DEPARTMENTS: Record<DepartmentId, DepartmentInfo> = {
       status: "Active",
     },
   },
+  legal: {
+    id: "legal",
+    name: "Legal Department",
+    shortName: "Legal",
+    code: "LGL",
+    hod: {
+      id: "hod-legal",
+      name: "Farah Malik",
+      firstName: "Farah",
+      initials: "FM",
+      employeeId: "GG-HOD-1006",
+      designation: "Head of Legal",
+      departmentId: "legal",
+      email: "farah.malik@gigagroup.com",
+      phone: "+92 300 8412206",
+      status: "Active",
+    },
+    responsibilities: [
+      {
+        title: "Finalize the contract",
+        detail: "Review the sale agreement and clear it for signature before it is issued to the client.",
+      },
+      {
+        title: "Update or add client information",
+        detail: "Add or correct details on the client file when requested, including next of kin.",
+      },
+      {
+        title: "Check payment-related contracts",
+        detail: "Confirm payment clauses, installment schedules, and receipts match the signed contract.",
+      },
+    ],
+  },
 };
 
 export const DEPARTMENT_LIST: DepartmentInfo[] = [
@@ -99,4 +131,5 @@ export const DEPARTMENT_LIST: DepartmentInfo[] = [
   DEPARTMENTS.customer_care,
   DEPARTMENTS.sales,
   DEPARTMENTS.records,
+  DEPARTMENTS.legal,
 ];

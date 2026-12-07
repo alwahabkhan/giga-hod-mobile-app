@@ -116,6 +116,19 @@ export function MoreTab({ onOpenBroadcast }: { onOpenBroadcast: () => void }) {
             <span className="rounded-full bg-success-soft px-2 py-0.5 font-semibold text-success">{hod.status}</span>
           </div>
         </section>
+        {department.responsibilities && department.responsibilities.length > 0 && (
+          <section className="mobile-card p-4">
+            <h2 className="text-xs font-bold uppercase text-muted-foreground">Team responsibilities</h2>
+            <ul className="mt-3 space-y-3">
+              {department.responsibilities.map((item) => (
+                <li key={item.title}>
+                  <p className="text-xs font-semibold text-foreground">{item.title}</p>
+                  <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground">{item.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <p className="rounded-xl bg-muted p-3 text-[11px] text-muted-foreground">
           Department assignment and organizational role permissions are governed by Giga Group Super Admin and cannot be edited here.
         </p>

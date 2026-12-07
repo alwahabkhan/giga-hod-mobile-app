@@ -87,6 +87,23 @@ export function HomeTab({
         </div>
       </section>
 
+      {department.responsibilities && department.responsibilities.length > 0 && (
+        <section className="mobile-card p-4">
+          <h2 className="text-[13px] font-semibold text-foreground">Team responsibilities</h2>
+          <ul className="mt-3 space-y-3">
+            {department.responsibilities.map((item) => (
+              <li key={item.title} className="flex gap-2.5">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
+                <div>
+                  <p className="text-[13px] font-semibold text-foreground">{item.title}</p>
+                  <p className="mt-0.5 text-[12px] leading-relaxed text-muted-foreground">{item.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* Quick Actions */}
       <section>
         <div className="grid grid-cols-4 gap-2">

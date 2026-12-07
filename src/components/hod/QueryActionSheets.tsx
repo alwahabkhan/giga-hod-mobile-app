@@ -23,6 +23,7 @@ const TRANSFER_REASONS = [
   "Requires Records / Title Verification",
   "Requires Recovery Settlement Plan",
   "Requires Sales Contract Amendment",
+  "Requires Legal Contract Review",
   "Requires Customer Care Follow-up",
 ];
 

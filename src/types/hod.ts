@@ -1,4 +1,4 @@
-export type DepartmentId = "finance" | "recovery" | "customer_care" | "sales" | "records";
+export type DepartmentId = "finance" | "recovery" | "customer_care" | "sales" | "records" | "legal";
 
 export type PriorityLevel = "Low" | "Normal" | "High" | "Urgent";
 
@@ -47,12 +47,18 @@ export type MoreSubView =
   | "profile"
   | "settings";
 
+export interface DepartmentResponsibility {
+  title: string;
+  detail: string;
+}
+
 export interface DepartmentInfo {
   id: DepartmentId;
   name: string;
   shortName: string;
   code: string;
   hod: HODProfile;
+  responsibilities?: DepartmentResponsibility[];
 }
 
 export interface HODProfile {

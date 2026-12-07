@@ -41,7 +41,7 @@ import type {
   TransferRecord,
 } from "@/types/hod";
 
-const STORAGE_KEY = "giga_hod_portal_state_v1";
+const STORAGE_KEY = "giga_hod_portal_state_v2";
 
 interface PersistedState {
   authenticated: boolean;
